@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10101b">
+<title>CashGaming — Joue. Progresse. Récompenses.</title>
+<style>
+:root{--bg:#0b0b13;--panel:#151522;--panel2:#1c1c2b;--line:#2a2a3c;--text:#f7f7fb;--muted:#a5a5b8;--purple:#9b7bff;--green:#57e39a;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#30205b 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1100px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:5;background:#0b0b13eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:21px;font-weight:850;letter-spacing:-.7px}.brand span{color:var(--purple)}
+.nav{display:flex;gap:6px;overflow:auto}.nav button,.ghost{background:transparent;color:var(--muted);border:1px solid transparent;padding:9px 12px;border-radius:11px;white-space:nowrap}
+.nav button.active,.nav button:hover{background:var(--panel2);color:white;border-color:var(--line)}
+main{padding:28px 0 90px}.page{display:none}.page.active{display:block}
+.hero{padding:32px;border:1px solid #393052;border-radius:24px;background:linear-gradient(120deg,#21183a,#171626 65%,#142b2a);overflow:hidden}
+.eyebrow{color:#c6b7ff;text-transform:uppercase;letter-spacing:1.6px;font-size:11px;font-weight:800}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.08;letter-spacing:-1.6px;margin:12px 0}
+h2{font-size:23px;margin:0 0 14px}h3{font-size:17px;margin:0 0 5px}
+p{color:var(--muted);margin:7px 0 16px}.hero p{max-width:580px}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:750;background:var(--green);color:#082116}
+.btn.secondary{background:#29243c;color:#eee;border:1px solid #494064}.btn:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:18px}
+.stat{font-size:26px;font-weight:850;letter-spacing:-.5px}.muted{color:var(--muted);font-size:13px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 12px}
+.tag{display:inline-flex;background:#29213f;color:#c9baff;border:1px solid #47366e;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:750}
+.points{color:var(--green);font-weight:850}
+.mission{display:flex;gap:13px;align-items:center}.gameicon{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,#5943a0,#25213c);display:grid;place-items:center;font-size:25px;flex:none}
+.mission-info{flex:1;min-width:0}.mission-info p{font-size:13px;margin:3px 0}
+.walletbox{background:linear-gradient(130deg,#34245e,#1b2034);border:1px solid #59448a;border-radius:20px;padding:23px}
+.balance{font-size:36px;font-weight:900;letter-spacing:-1px;margin:3px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+input{width:100%;background:#0e0e18;border:1px solid var(--line);border-radius:11px;padding:12px;color:white;outline:none;margin:6px 0 13px}
+input:focus{border-color:var(--purple)}label{font-size:13px;color:#d4d4e0;font-weight:650}
+.notice{background:#292314;border:1px solid #65512a;color:#f5dba0;padding:13px 15px;border-radius:13px;font-size:13px;margin:15px 0}
+.success{color:var(--green)}.history{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:12px}
+.small{font-size:12px;color:var(--muted)}.empty{padding:25px;text-align:center;color:var(--muted)}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.open{display:flex}.modalbox{max-width:420px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#24243a;border:1px solid #514477;padding:11px 16px;border-radius:12px;display:none;z-index:20;max-width:90%;text-align:center}
+@media(max-width:720px){.top{height:auto;min-height:64px;align-items:flex-start;flex-direction:column;padding:12px 0}.nav{width:100%;padding-bottom:3px}.grid{grid-template-columns:1fr 1fr}.hero{padding:23px}.mission{align-items:flex-start;flex-wrap:wrap}.mission .btn{margin-left:65px}.section-head{margin-top:22px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.balance{font-size:31px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand">CASH<span>GAMING</span></div>
+  <nav class="nav" aria-label="Navigation">
+    <button class="active" data-page="home">Accueil</button>
+    <button data-page="dashboard">Mon espace</button>
+    <button data-page="missions">Missions</button>
+    <button data-page="wallet">Portefeuille</button>
+  </nav>
+</div></header>
+<main class="wrap">
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="eyebrow">La nouvelle expérience gaming</div>
+    <h1>Joue. Progresse.<br><span style="color:#b9a5ff">Découvre tes récompenses.</span></h1>
+    <p>Découvre des jeux et des missions proposés par des partenaires. Suis ta progression depuis un espace simple et transparent.</p>
+    <div class="actions"><button class="btn" onclick="go('missions')">Découvrir les missions</button><button class="btn secondary" onclick="go('dashboard')">Voir mon espace</button></div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="stat">🎮</div><h3>Des jeux à découvrir</h3><div class="muted">Explore des expériences partenaires.</div></div>
+    <div class="card"><div class="stat">🎯</div><h3>Des missions claires</h3><div class="muted">Consulte les objectifs et conditions.</div></div>
+    <div class="card"><div class="stat">🔐</div><h3>Un suivi transparent</h3><div class="muted">Retrouve tes activités dans ton espace.</div></div>
+  </div>
+  <div class="notice">Version de démonstration : les missions, points et montants affichés sont fictifs. Aucun argent réel n'est versé par cette version.</div>
+  <div class="section-head"><h2>Comment ça marche ?</h2></div>
+  <div class="grid">
+    <div class="card"><span class="tag">01 · Découvrir</span><h3 style="margin-top:12px">Choisis une mission</h3><p class="muted">Lis les règles et les conditions avant de commencer.</p></div>
+    <div class="card"><span class="tag">02 · Participer</span><h3 style="margin-top:12px">Réalise l'objectif</h3><p class="muted">Suis les étapes demandées par le partenaire.</p></div>
+    <div class="card"><span class="tag">03 · Vérifier</span><h3 style="margin-top:12px">Attends la validation</h3><p class="muted">Les récompenses réelles nécessitent une confirmation fiable.</p></div>
+  </div>
+</section>
+<section class="page" id="dashboard">
+  <div class="section-head"><div><div class="eyebrow">Espace personnel</div><h1 style="font-size:34px">Bonjour 👋</h1><p>Voici le résumé de ton activité CashGaming.</p></div><span class="tag">Mode démo</span></div>
+  <div class="walletbox"><div class="muted">SOLDE DE DÉMONSTRATION</div><div class="balance" id="dashPoints">1 200 pts</div><div style="color:#d5caff;font-weight:700" id="dashEuros">Valeur indicative : 12,00 €</div><div class="small" style="margin-top:8px">Conversion fictive de démonstration : 100 points = 1 €.</div></div>
+  <div class="grid">
+    <div class="card"><div class="muted">Missions terminées</div><div class="stat" id="completedCount">1</div></div>
+    <div class="card"><div class="muted">Missions en cours</div><div class="stat" id="activeCount">0</div></div>
+    <div class="card"><div class="muted">Demandes de retrait</div><div class="stat" id="withdrawCount">0</div></div>
+  </div>
+  <div class="section-head"><h2>Accès rapides</h2></div>
+  <div class="actions"><button class="btn" onclick="go('missions')">Voir les missions</button><button class="btn secondary" onclick="go('wallet')">Ouvrir mon portefeuille</button></div>
+  <div class="section-head"><h2>Activité récente</h2></div><div class="card" id="recentActivity"></div>
+</section>
+<section class="page" id="missions">
+  <div class="eyebrow">Catalogue</div><h1 style="font-size:34px">Missions & jeux</h1><p>Découvre les exemples de missions de la version de démonstration.</p>
+  <div class="notice">Les cartes ci-dessous sont des exemples fictifs, pas des offres actives. Les missions partenaires seront ajoutées après accord commercial et intégration du suivi.</div>
+  <div id="missionList" class="grid"></div>
+</section>
+<section class="page" id="wallet">
+  <div class="eyebrow">Tes récompenses</div><h1 style="font-size:34px">Mon portefeuille</h1><p>Consulte ton solde et l'historique de tes mouvements de démonstration.</p>
+  <div class="walletbox"><div class="muted">SOLDE DISPONIBLE — DÉMO</div><div class="balance" id="walletPoints">1 200 pts</div><div style="color:#d5caff;font-weight:700" id="walletEuros">12,00 € indicatifs</div></div>
+  <div class="notice">Aucun paiement réel n'est connecté. Ne saisis pas d'adresse PayPal ni de coordonnées bancaires dans cette démo.</div>
+  <div class="card">
+    <h2>Demander un retrait (simulation)</h2>
+    <p class="muted">Cette fonction enregistre uniquement une demande fictive sur cet appareil.</p>
+    <label for="withdrawAmount">Montant souhaité (€)</label><input id="withdrawAmount" type="number" min="10" step="1" placeholder="Ex. 10">
+    <button class="btn" onclick="requestWithdraw()">Simuler une demande</button>
+    <p class="small">Minimum fictif : 10 €. Aucun versement ne sera effectué.</p>
+  </div>
+  <div class="section-head"><h2>Historique</h2></div><div class="card" id="history"></div>
+</section>
+</main>
+<footer><div class="wrap"><div class="brand" style="font-size:17px">CASH<span>GAMING</span></div><p>Prototype indépendant en démonstration. Les récompenses et montants présentés sont fictifs.</p><div>© <span id="year"></span> CashGaming · France · <a href="#" style="color:#b9a5ff" onclick="alert('Ajoute ici tes mentions légales et ta politique de confidentialité avant toute mise en ligne publique.');return false">Informations légales</a></div></div></footer>
+<div class="modal" id="modal"><div class="modalbox"><div class="row"><h2 id="modalTitle">Mission</h2><button class="ghost" onclick="closeModal()">✕</button></div><p id="modalText"></p><div class="notice">Exemple fictif : aucune application ne sera installée et aucun point réel ne sera crédité.</div><button class="btn" style="width:100%" onclick="closeModal()">J'ai compris</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const demoMissions=[
+ {id:'m1',icon:'🧩',title:'Défi Puzzle',desc:'Découvre un jeu de réflexion et consulte ses objectifs.',points:500,status:'Exemple'},
+ {id:'m2',icon:'🏰',title:'Aventure fantastique',desc:'Exemple de mission de progression dans un jeu mobile.',points:1000,status:'Exemple'},
+ {id:'m3',icon:'🚀',title:'Défi découverte',desc:'Exemple de mission partenaire à durée limitée.',points:750,status:'Exemple'}
+];
+const defaultData={points:1200,completed:1,active:0,withdrawals:[],history:[{label:'Bonus de bienvenue (démo)',amount:'+1 200 pts',date:new Date().toLocaleDateString('fr-FR')}]};
+let data;
+try{data=JSON.parse(localStorage.getItem('cashgaming-demo'))||defaultData}catch(e){data=defaultData}
+function save(){localStorage.setItem('cashgaming-demo',JSON.stringify(data));render()}
+function euro(){return (data.points/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR'})}
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'});render()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function openMission(id){const m=demoMissions.find(x=>x.id===id);document.getElementById('modalTitle').textContent=m.title;document.getElementById('modalText').textContent=m.desc+' Récompense indicative : '+m.points+' points.';document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function requestWithdraw(){const amount=Number(document.getElementById('withdrawAmount').value);if(!Number.isFinite(amount)||amount<10){toast('Le montant minimum de démonstration est de 10 €.');return}if(amount>data.points/100){toast('Solde de démonstration insuffisant.');return}data.withdrawals.push({amount:amount,status:'Simulation — non payée',date:new Date().toLocaleDateString('fr-FR')});data.history.unshift({label:'Demande de retrait simulée',amount:'−'+amount.toFixed(2).replace('.',',')+' €',date:new Date().toLocaleDateString('fr-FR')});document.getElementById('withdrawAmount').value='';save();toast('Demande fictive enregistrée sur cet appareil.')}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2800)}
+function render(){
+ const pts=data.points.toLocaleString('fr-FR')+' pts';['dashPoints','walletPoints'].forEach(id=>document.getElementById(id).textContent=pts);
+ document.getElementById('dashEuros').textContent='Valeur indicative : '+euro();document.getElementById('walletEuros').textContent=euro()+' indicatifs';
+ document.getElementById('completedCount').textContent=data.completed;document.getElementById('activeCount').textContent=data.active;document.getElementById('withdrawCount').textContent=data.withdrawals.length;
+ document.getElementById('missionList').innerHTML=demoMissions.map(m=>`<article class="card"><div class="mission"><div class="gameicon">${m.icon}</div><div class="mission-info"><span class="tag">Démo</span><h3 style="margin-top:6px">${m.title}</h3><p>${m.desc}</p><div class="points">+${m.points.toLocaleString('fr-FR')} pts indicatifs</div></div></div><div style="margin-top:15px"><button class="btn secondary" style="width:100%" onclick="openMission('${m.id}')">Voir la mission</button></div></article>`).join('');
+ const history=data.history.map(h=>`<div class="history"><div><strong>${h.label}</strong><div class="small">${h.date}</div></div><strong>${h.amount}</strong></div>`).join('')||'<div class="empty">Aucune activité pour le moment.</div>';
+ document.getElementById('history').innerHTML=history;document.getElementById('recentActivity').innerHTML=history;
+}
+document.getElementById('year').textContent=new Date().getFullYear();render();
+</script>
+</body></html>
